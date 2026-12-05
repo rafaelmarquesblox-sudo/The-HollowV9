@@ -8,7 +8,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v4
 
       - name: Set up JDK 21
         uses: actions/setup-java@v5
@@ -16,18 +16,19 @@ jobs:
           java-version: '21'
           distribution: 'temurin'
 
-      - name: Build with Maven
+      - name: Verificar estrutura e compilar
         run: |
+          echo "Arquivos no repositorio:"
+          find . -maxdepth 4 -not -path '*/.*'
           POM_PATH=$(find . -maxdepth 3 -name "pom.xml" | head -n 1)
           if [ -z "$POM_PATH" ]; then
-            echo "ERRO: pom.xml nao encontrado no repositorio! Suba o pom.xml e a pasta src."
+            echo "[ERROR] pom.xml nao encontrado! Voce precisa subir o pom.xml e a pasta src."
             exit 1
           fi
-          echo "Compilando usando: $POM_PATH"
           mvn -B package --file "$POM_PATH"
 
       - name: Upload Plugin JAR
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v4
         with:
           name: TheHollow-Nightmare-Ultimato
           path: "**/target/TheHollow-Nightmare-Ultimato.jar"
