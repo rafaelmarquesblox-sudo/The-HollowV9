@@ -1,0 +1,7 @@
+# Configuracao do TheHollow - Nightmare Ultimato
+nivel-inicial: 1
+escalada-automatica-minutos: 15
+intervalo-anomalias-segundos: 16
+permitir-alteracao-blocos-sutil: true
+permitir-pesadelos-cama: true
+modo-maldito-inicial: false
